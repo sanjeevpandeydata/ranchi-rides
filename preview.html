@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ranchi Rides — Local Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,sans-serif;color:#111;background:#fff}
+  .notice{background:#fff3cd;color:#664d03;text-align:center;padding:10px 16px;font-size:14px;border-bottom:1px solid #ffe69c}
+  .notice b{font-weight:700}
+  header{display:flex;justify-content:space-between;align-items:center;padding:16px 5%;background:#fff;border-bottom:1px solid #eee}
+  .logo{font-weight:700;font-size:20px}
+  .logo span{color:#8fbf1a}
+  nav a{margin:0 14px;color:#333;text-decoration:none;font-size:15px}
+  .wa{background:#0c0c0d;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px}
+  .hero{background:#0c0c0d;color:#fff;padding:56px 5% 48px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .eyebrow{color:#c6f135;letter-spacing:.14em;font-size:12px;font-weight:700;text-transform:uppercase}
+  h1{font-family:"Playfair Display",Georgia,serif;font-size:56px;line-height:1.05;margin:16px 0 20px}
+  h1 em{font-style:normal;color:#c6f135}
+  .sub{color:#d6d6d6;font-size:17px;line-height:1.6;max-width:520px}
+  .btns{margin:28px 0 16px;display:flex;gap:14px;flex-wrap:wrap}
+  .btn{background:#c6f135;color:#0c0c0d;padding:14px 26px;border-radius:999px;text-decoration:none;font-weight:700}
+  .btn.outline{background:transparent;color:#c6f135;border:1.5px solid #c6f135}
+  .trust{color:#9a9a9a;font-size:14px}
+  .heroimg{border-radius:20px;overflow:hidden;box-shadow:0 0 80px rgba(198,241,53,.18);animation:hero-float 5s ease-in-out infinite}
+  .heroimg img{width:100%;display:block}
+  @keyframes hero-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  @keyframes road-move{from{background-position-x:0}to{background-position-x:-56px}}
+  .road-dashes{height:6px;border-radius:999px;margin:14px 32px 0;background:repeating-linear-gradient(90deg,#c6f135 0 28px,transparent 28px 56px);background-size:56px 6px;animation:road-move 1.2s linear infinite;opacity:.85}
+  @media (prefers-reduced-motion:reduce){.heroimg,.road-dashes{animation:none}}
+  .cap{text-align:right;color:#777;font-size:12px;margin-top:8px}
+  .search{max-width:1100px;margin:-24px auto 0;background:#fff;border:1px solid #eee;border-radius:16px;padding:20px;display:grid;grid-template-columns:1fr 1fr auto;gap:16px;box-shadow:0 12px 40px rgba(0,0,0,.12);position:relative;z-index:2}
+  .search label{font-size:13px;font-weight:600;display:block;margin-bottom:6px}
+  .search input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:15px}
+  .search button{background:#0c0c0d;color:#fff;border:0;border-radius:999px;padding:0 28px;font-weight:700;cursor:pointer;align-self:end;height:46px;white-space:nowrap}
+  section{padding:64px 5%}
+  h2{font-family:"Playfair Display",Georgia,serif;font-size:36px;margin-bottom:8px}
+  .secsub{color:#666;margin-bottom:32px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{border:1px solid #eee;border-radius:18px;overflow:hidden;background:#fff}
+  .card img{width:100%;height:220px;object-fit:cover;display:block;background:#f3f3f1}
+  .cardbody{padding:18px}
+  .tag{display:inline-block;background:#0c0c0d;color:#fff;font-size:12px;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+  .card h3{font-size:19px;margin-bottom:4px}
+  .card p{color:#666;font-size:14px}
+  .price{font-size:22px;font-weight:700;margin-top:14px}
+  .price small{font-size:14px;color:#666;font-weight:400}
+  .why{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .why div{border:1px solid #eee;border-radius:16px;padding:22px}
+  .why svg{display:block;margin-bottom:12px}
+  .why h3{margin-bottom:8px;font-size:17px}
+  .why p{color:#666;font-size:14px;line-height:1.6}
+  .cta{background:#0c0c0d;color:#fff;border-radius:20px;padding:48px;text-align:center}
+  .cta h2{color:#fff}
+  .cta p{color:#ccc;margin:10px 0 24px}
+  footer{background:#0c0c0d;color:#aaa;padding:32px 5%;font-size:14px;text-align:center}
+  @media(max-width:800px){
+    .hero{grid-template-columns:1fr;padding:36px 5%}
+    h1{font-size:40px}
+    .grid,.why{grid-template-columns:1fr}
+    .search{grid-template-columns:1fr;margin:16px}
+    nav{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="notice"><b>LOCAL PREVIEW ONLY</b> — double-click this file to view the home page design. Buttons and the search box are not functional here. For the full working site, see <b>README.md</b> (npm install → npm run build → npm start).</div>
+<header>
+  <div class="logo">🛵 Ranchi <span>Rides</span> · Ranchi</div>
+  <nav><a href="#">Home</a><a href="#">Bikes</a><a href="#">About</a><a href="#">FAQ</a><a href="#">Contact</a></nav>
+  <a class="wa" href="#">WhatsApp us</a>
+</header>
+<div class="hero">
+  <div>
+    <div class="eyebrow">Bike &amp; scooter rental · Ranchi, Jharkhand</div>
+    <h1>Your Ride.<br>Your City.<br><em>Your Freedom.</em></h1>
+    <p class="sub">Well-maintained motorcycles and scooters for hire in Ranchi — by the hour or by the day. Pick your bike, choose your dates, and confirm on WhatsApp.</p>
+    <div class="btns"><a class="btn" href="#">Explore bikes →</a><a class="btn outline" href="#">Chat on WhatsApp</a></div>
+    <div class="trust">Manual confirmation on WhatsApp · No payment gateway</div>
+  </div>
+  <div>
+    <div class="heroimg"><img src="public/images/hero-studio-bike.webp" alt="Studio render of a premium motorcycle"></div>
+    <div class="road-dashes"></div>
+    <div class="cap">Studio render</div>
+  </div>
+</div>
+<div class="search">
+  <div><label>Pickup date &amp; time</label><input type="datetime-local"></div>
+  <div><label>Return date &amp; time</label><input type="datetime-local"></div>
+  <button>Find bikes</button>
+</div>
+<section>
+  <h2>Popular Bikes for Rent</h2>
+  <p class="secsub">Popular picks from the fleet — hourly and daily rates, deposit shown upfront.</p>
+  <div class="grid">
+    <div class="card"><img src="public/images/preview-classic350.jpg" alt="Royal Enfield Classic 350"><div class="cardbody"><span class="tag">Cruiser</span><h3>Royal Enfield Classic 350</h3><p>Royal Enfield · Classic 350 · 349cc · Manual</p><div class="price">₹1,200<small> /day</small></div><p>₹120/hour · Deposit ₹3,000</p></div></div>
+    <div class="card"><img src="public/images/preview-activa.jpg" alt="Honda Activa 6G"><div class="cardbody"><span class="tag">Scooter</span><h3>Honda Activa 6G</h3><p>Honda · Activa 6G · 110cc · Automatic</p><div class="price">₹500<small> /day</small></div><p>₹50/hour · Deposit ₹1,500</p></div></div>
+    <div class="card"><img src="public/images/preview-duke200.jpg" alt="KTM Duke 200"><div class="cardbody"><span class="tag">Sports</span><h3>KTM Duke 200</h3><p>KTM · Duke 200 · 200cc · Manual</p><div class="price">₹1,500<small> /day</small></div><p>₹150/hour · Deposit ₹4,000</p></div></div>
+    <div class="card"><img src="public/images/preview-splendor.jpg" alt="Hero Splendor Plus"><div class="cardbody"><span class="tag">Commuter</span><h3>Hero Splendor Plus</h3><p>Hero · Splendor Plus · 98cc · Manual</p><div class="price">₹400<small> /day</small></div><p>₹40/hour · Deposit ₹1,000</p></div></div>
+    <div class="card"><img src="public/images/preview-jupiter.jpg" alt="TVS Jupiter 110"><div class="cardbody"><span class="tag">Scooter</span><h3>TVS Jupiter 110</h3><p>TVS · Jupiter 110 · 110cc · Automatic</p><div class="price">₹500<small> /day</small></div><p>₹50/hour · Deposit ₹1,500</p></div></div>
+    <div class="card"><img src="public/images/preview-fzs.jpg" alt="Yamaha FZ-S V3"><div class="cardbody"><span class="tag">Sports</span><h3>Yamaha FZ-S V3</h3><p>Yamaha · FZ-S V3 · 149cc · Manual</p><div class="price">₹1,000<small> /day</small></div><p>₹100/hour · Deposit ₹2,500</p></div></div>
+  </div>
+</section>
+<section>
+  <h2>Why ride with us</h2>
+  <p class="secsub">Checked before every ride · Transparent INR pricing · Hourly or daily · Manual confirmation</p>
+  <div class="why">
+    <div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#9ECB1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><h3>Checked before every ride</h3><p>Each bike is inspected, serviced and cleaned before handover.</p></div>
+    <div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#9ECB1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12"/><path d="M6 8h12"/><path d="m6 13 8.5 8"/><path d="M6 13h3"/><path d="M9 13c6.667 0 6.667-10 0-10"/></svg><h3>Transparent INR pricing</h3><p>Hourly and daily rates plus deposit — shown before you book. No hidden charges.</p></div>
+    <div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#9ECB1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><h3>Hourly or daily</h3><p>Rent for a few hours or several days. Billing rounds up to the next full hour or day — stated upfront.</p></div>
+    <div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#9ECB1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></svg><h3>Manual confirmation</h3><p>Every booking is reviewed by our team and confirmed on WhatsApp. Nothing is auto-confirmed.</p></div>
+  </div>
+</section>
+<section>
+  <div class="cta"><h2>Ready to ride Ranchi?</h2><p>Browse the fleet and send your booking on WhatsApp — we confirm every request by hand.</p><a class="btn" href="#">Browse bikes →</a></div>
+</section>
+<footer>© 2026 Ranchi Rides · Ranchi, Jharkhand · Prices in INR (₹). Bookings are confirmed manually by our team.<br>Preview file: open this HTML directly. Full site: npm install → npm run build → npm start (see README.md).</footer>
+</body>
+</html>

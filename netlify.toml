@@ -1,0 +1,30 @@
+# Netlify deployment for Ranchi Rides (Next.js 15 App Router)
+# Deploy by importing this repo in Netlify (Site settings are read from here).
+# Drag-and-drop / Netlify Drop will NOT work for this app: it uses
+# server routes (/api/*, /admin) and SSR, so it needs the Next.js Runtime.
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
+  NPM_FLAGS = "--no-audit --no-fund"
+
+# Next.js Runtime — handles SSR, API routes, middleware, image optimisation.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# Cache Next.js build output between deploys.
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Security headers for every page.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

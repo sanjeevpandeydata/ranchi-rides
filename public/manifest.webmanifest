@@ -1,0 +1,13 @@
+{
+  "name": "Ranchi Rides — Bike Rental in Ranchi",
+  "short_name": "Ranchi Rides",
+  "description": "Premium motorcycle and scooter rentals in Ranchi, Jharkhand. Hourly and daily rentals with WhatsApp booking.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF9F6",
+  "theme_color": "#0C0C0D",
+  "icons": [
+    { "src": "/icons/icon-192.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icons/icon-512.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

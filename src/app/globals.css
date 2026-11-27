@@ -1,0 +1,49 @@
+@import "tailwindcss";
+@theme {
+  --color-ink: #0C0C0D;
+  --color-coal: #17181A;
+  --color-cream: #FAF9F6;
+  --color-lime: #C6F135;
+  --color-lime-dark: #9ECB1E;
+  --color-gold: #C9A227;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, "Times New Roman", serif;
+}
+:root {
+  --font-jakarta: 'Plus Jakarta Sans', sans-serif;
+  --font-inter: 'Inter', sans-serif;
+  --font-playfair: 'Playfair Display', Georgia, serif;
+}
+html { scroll-behavior: smooth; }
+body { background: #FAF9F6; color: #0C0C0D; }
+/* Hero bike movement — subtle, premium: gentle float + glowing ring pulse
+   + a slow moving road-dash strip under the bike. No rider, no scene. */
+@keyframes hero-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes hero-glow { 0%,100% { opacity: .45; } 50% { opacity: .75; } }
+@keyframes road-move { from { background-position-x: 0; } to { background-position-x: -56px; } }
+.hero-bike-float { animation: hero-float 5s ease-in-out infinite; }
+.hero-glow-pulse { animation: hero-glow 5s ease-in-out infinite; }
+.road-dashes {
+  height: 6px; border-radius: 999px;
+  background: repeating-linear-gradient(90deg, #C6F135 0 28px, transparent 28px 56px);
+  background-size: 56px 6px; animation: road-move 1.2s linear infinite; opacity: .85;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-bike-float, .hero-glow-pulse, .road-dashes { animation: none; }
+}
+::selection { background: #C6F135; color: #0C0C0D; }
+/* FAQ accordions — hide the native disclosure triangle and use a
+   rotating "+" instead, so the list reads as designed, not default. */
+details.faq > summary { list-style: none; }
+details.faq > summary::-webkit-details-marker { display: none; }
+details.faq > summary::after {
+  content: "+"; flex: none; display: grid; place-items: center;
+  width: 1.5rem; height: 1.5rem; border-radius: 999px;
+  background: #0C0C0D; color: #C6F135;
+  font-size: 1.05rem; font-weight: 700; line-height: 1;
+  transition: transform 0.2s ease;
+}
+details.faq[open ] > summary::after { transform: rotate(45deg); }
+@media (prefers-reduced-motion: reduce) {
+  details.faq > summary::after { transition: none; }
+}
